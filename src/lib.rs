@@ -374,6 +374,19 @@ mod tests {
     }
 
     #[test]
+    fn exposes_foundry_icon_name_dispatcher() {
+        let icon = asset("foundry/FoundryIcon.asx").expect("FoundryIcon must be embedded");
+        assert!(icon.contents.contains("component FoundryIcon(icon = \"\""));
+        assert_eq!(icon.contents.matches("<If when={icon == ").count(), 27);
+        assert_eq!(icon.contents.matches("size={size}").count(), 27);
+        assert!(icon.contents.contains("icon == \"admin-home\""));
+        assert!(icon.contents.contains("<AdminIcon name=\"overview\""));
+        assert!(icon.contents.contains("icon == \"bold\""));
+        assert!(icon.contents.contains("<BoldIcon size={size}"));
+        assert!(!icon.contents.contains("<svg"));
+    }
+
+    #[test]
     fn exposes_admin_navigation_glyphs() {
         let icons = asset("foundry/icons/AdminIcon.asx").expect("admin icons must be embedded");
         assert!(icons.contents.contains("viewBox=\"0 0 24 24\""));

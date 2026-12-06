@@ -1,0 +1,104 @@
+import { AdminIcon } from "@axonyx/ui/foundry/icons/AdminIcon"
+import { BoldIcon } from "@axonyx/ui/foundry/icons/BoldIcon"
+import { CodeIcon } from "@axonyx/ui/foundry/icons/CodeIcon"
+import { GitHubIcon } from "@axonyx/ui/foundry/icons/GitHubIcon"
+import { GridIcon } from "@axonyx/ui/foundry/icons/GridIcon"
+import { Heading2Icon } from "@axonyx/ui/foundry/icons/Heading2Icon"
+import { Heading3Icon } from "@axonyx/ui/foundry/icons/Heading3Icon"
+import { ItalicIcon } from "@axonyx/ui/foundry/icons/ItalicIcon"
+import { LinkIcon } from "@axonyx/ui/foundry/icons/LinkIcon"
+import { ListIcon } from "@axonyx/ui/foundry/icons/ListIcon"
+import { OrderedListIcon } from "@axonyx/ui/foundry/icons/OrderedListIcon"
+import { ParagraphIcon } from "@axonyx/ui/foundry/icons/ParagraphIcon"
+import { RedoIcon } from "@axonyx/ui/foundry/icons/RedoIcon"
+import { ServerIcon } from "@axonyx/ui/foundry/icons/ServerIcon"
+import { UndoIcon } from "@axonyx/ui/foundry/icons/UndoIcon"
+import { UnlinkIcon } from "@axonyx/ui/foundry/icons/UnlinkIcon"
+
+component FoundryIcon(icon = "", size = "") {
+  return ASX {
+    <>
+      <If when={icon == "admin-home"}>
+        <AdminIcon name="overview" size={size} />
+      </If>
+      <If when={icon == "admin-posts"}>
+        <AdminIcon name="posts" size={size} />
+      </If>
+      <If when={icon == "admin-pages"}>
+        <AdminIcon name="pages" size={size} />
+      </If>
+      <If when={icon == "admin-categories"}>
+        <AdminIcon name="categories" size={size} />
+      </If>
+      <If when={icon == "admin-media"}>
+        <AdminIcon name="media" size={size} />
+      </If>
+      <If when={icon == "admin-settings"}>
+        <AdminIcon name="settings" size={size} />
+      </If>
+      <If when={icon == "admin-appearance"}>
+        <AdminIcon name="appearance" size={size} />
+      </If>
+      <If when={icon == "admin-navigation"}>
+        <AdminIcon name="navigation" size={size} />
+      </If>
+      <If when={icon == "admin-language"}>
+        <AdminIcon name="language" size={size} />
+      </If>
+      <If when={icon == "admin-site"}>
+        <AdminIcon name="site" size={size} />
+      </If>
+      <If when={icon == "admin-users"}>
+        <AdminIcon name="users" size={size} />
+      </If>
+      <If when={icon == "admin-profile"}>
+        <AdminIcon name="profile" size={size} />
+      </If>
+      <If when={icon == "bold"}>
+        <BoldIcon size={size} />
+      </If>
+      <If when={icon == "italic"}>
+        <ItalicIcon size={size} />
+      </If>
+      <If when={icon == "paragraph"}>
+        <ParagraphIcon size={size} />
+      </If>
+      <If when={icon == "heading-2"}>
+        <Heading2Icon size={size} />
+      </If>
+      <If when={icon == "heading-3"}>
+        <Heading3Icon size={size} />
+      </If>
+      <If when={icon == "list"}>
+        <ListIcon size={size} />
+      </If>
+      <If when={icon == "ordered-list"}>
+        <OrderedListIcon size={size} />
+      </If>
+      <If when={icon == "link"}>
+        <LinkIcon size={size} />
+      </If>
+      <If when={icon == "unlink"}>
+        <UnlinkIcon size={size} />
+      </If>
+      <If when={icon == "code"}>
+        <CodeIcon size={size} />
+      </If>
+      <If when={icon == "undo"}>
+        <UndoIcon size={size} />
+      </If>
+      <If when={icon == "redo"}>
+        <RedoIcon size={size} />
+      </If>
+      <If when={icon == "grid"}>
+        <GridIcon size={size} />
+      </If>
+      <If when={icon == "server"}>
+        <ServerIcon size={size} />
+      </If>
+      <If when={icon == "github"}>
+        <GitHubIcon size={size} />
+      </If>
+    </>
+  }
+}

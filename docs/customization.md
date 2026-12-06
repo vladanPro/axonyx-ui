@@ -191,21 +191,30 @@ selected surface and a thin accent left edge. Override
 `--ax-sidebar-nav-active-background` on the navigation region when needed.
 Group disclosure behavior and page/sidebar positioning remain compositional.
 
-## Admin navigation icons
+## Foundry icons
 
-Import `AdminIcon` from `@axonyx/ui/foundry/icons/AdminIcon`. These decorative
-SVGs use lightly chamfered outlines on a 24-unit grid and inherit the text color
-of the link or button. Keep a visible label beside them.
+Import `FoundryIcon` from `@axonyx/ui/foundry/FoundryIcon`. These decorative
+SVGs inherit their text color. Keep a visible label beside them or give the
+surrounding interactive control an accessible name.
 
 ```asx
+import { FoundryIcon } from "@axonyx/ui/foundry/FoundryIcon"
+
 <SidebarItem href="/admin/posts" active={section == "posts"}>
-  <AdminIcon name="posts" />
+  <FoundryIcon icon="admin-posts" size="sm" />
   <span>Posts</span>
 </SidebarItem>
 ```
 
-Names: `overview`, `posts`, `pages`, `categories`, `media`, `settings`,
-`appearance`, `navigation`, `language`, `site`, `users` and `profile`.
-Use the shared `size` values `sm`, `md` or `lg`. The editor and utility
-icons use the same 1.65-unit stroke and grid without changing their import paths.
-The GitHub mark keeps its original silhouette and uses a solid theme color.
+Admin: `admin-home`, `admin-posts`, `admin-pages`, `admin-categories`,
+`admin-media`, `admin-settings`, `admin-appearance`, `admin-navigation`,
+`admin-language`, `admin-site`, `admin-users`, and `admin-profile`.
+
+Editor and utilities: `bold`, `italic`, `paragraph`, `heading-2`, `heading-3`,
+`list`, `ordered-list`, `link`, `unlink`, `code`, `undo`, `redo`, `grid`,
+`server`, and `github`.
+
+Use the shared `size` values `sm`, `md`, or `lg`. An empty or unknown name
+renders no icon. Direct imports such as `@axonyx/ui/foundry/icons/CodeIcon` and
+`@axonyx/ui/foundry/icons/AdminIcon` remain available. The GitHub mark keeps
+its original silhouette and uses a solid theme color.
