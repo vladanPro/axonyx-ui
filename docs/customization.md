@@ -214,6 +214,11 @@ Editor and utilities: `bold`, `italic`, `paragraph`, `heading-2`, `heading-3`,
 `list`, `ordered-list`, `link`, `unlink`, `code`, `undo`, `redo`, `grid`,
 `server`, and `github`.
 
+CMS actions and status: `marker`, `search`, `filter`, `edit`, `trash`, `copy`,
+`plus`, `close`, `check`, `warning`, `info`, `eye`, `eye-off`, `lock`,
+`comments`, `calendar`, `clock`, `upload`, `download`, `folder`, `archive`,
+`bell`, and `history`.
+
 Use the shared `size` values `sm`, `md`, or `lg`. An empty or unknown name
 renders no icon. Direct imports such as `@axonyx/ui/foundry/icons/CodeIcon` and
 `@axonyx/ui/foundry/icons/AdminIcon` remain available. The GitHub mark keeps

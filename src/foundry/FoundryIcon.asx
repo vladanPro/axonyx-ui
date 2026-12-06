@@ -5,6 +5,7 @@ import { GitHubIcon } from "@axonyx/ui/foundry/icons/GitHubIcon"
 import { GridIcon } from "@axonyx/ui/foundry/icons/GridIcon"
 import { Heading2Icon } from "@axonyx/ui/foundry/icons/Heading2Icon"
 import { Heading3Icon } from "@axonyx/ui/foundry/icons/Heading3Icon"
+import { IconPath } from "@axonyx/ui/foundry/icons/IconPath"
 import { ItalicIcon } from "@axonyx/ui/foundry/icons/ItalicIcon"
 import { LinkIcon } from "@axonyx/ui/foundry/icons/LinkIcon"
 import { ListIcon } from "@axonyx/ui/foundry/icons/ListIcon"
@@ -98,6 +99,90 @@ component FoundryIcon(icon = "", size = "") {
       </If>
       <If when={icon == "github"}>
         <GitHubIcon size={size} />
+      </If>
+      <If when={icon == "marker"}>
+        <IconPath
+          size={size}
+          path="M12 21 6.5 14.5a6.75 6.75 0 1 1 11 0L12 21zm0-8a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5z"
+        />
+      </If>
+      <If when={icon == "search"}>
+        <IconPath size={size} path="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0zm-1.75 4.25L20 20" />
+      </If>
+      <If when={icon == "filter"}>
+        <IconPath size={size} path="M4 5h16l-6 7v6l-4 2v-8z" />
+      </If>
+      <If when={icon == "edit"}>
+        <IconPath
+          size={size}
+          path="M4 15 15 4l5 5L9 20H4zm8-8 5 5m-2-8 1.25-1.25h2.5L21 5v3l-1 1"
+        />
+      </If>
+      <If when={icon == "trash"}>
+        <IconPath size={size} path="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7" />
+      </If>
+      <If when={icon == "copy"}>
+        <IconPath size={size} path="M8 9l2-2h9l2 2v11H8zM5 17H3V6l2-2h11" />
+      </If>
+      <If when={icon == "plus"}>
+        <IconPath size={size} path="M12 5v14M5 12h14" />
+      </If>
+      <If when={icon == "close"}>
+        <IconPath size={size} path="m5.5 5.5 13 13m0-13-13 13" />
+      </If>
+      <If when={icon == "check"}>
+        <IconPath size={size} path="m5 12 4.5 4.5 9.5-9.5" />
+      </If>
+      <If when={icon == "warning"}>
+        <IconPath size={size} path="M10.5 4h3L22 18l-1.5 2h-17L2 18zM12 9v4m0 3v.15" />
+      </If>
+      <If when={icon == "info"}>
+        <IconPath
+          size={size}
+          path="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-8-4v.15M10.5 11H12v5m-1.5 0h3"
+        />
+      </If>
+      <If when={icon == "eye"}>
+        <IconPath
+          size={size}
+          path="M3 12l4.5-5h9L21 12l-4.5 5h-9zm11.5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"
+        />
+      </If>
+      <If when={icon == "eye-off"}>
+        <IconPath
+          size={size}
+          path="M3 3l18 18M3 12l3-3m2.5-2h8L21 12l-3 3m-2.5 2h-8L3 12m10-2.4a2.6 2.6 0 0 1 1.4 1.4m-4.8 2a2.6 2.6 0 0 0 1.4 1.4"
+        />
+      </If>
+      <If when={icon == "lock"}>
+        <IconPath size={size} path="M5 12l2-2h10l2 2v8H5zm3-2V7a4 4 0 0 1 8 0v3m-4 4v2" />
+      </If>
+      <If when={icon == "comments"}>
+        <IconPath size={size} path="M4 7l3-3h13v11H10l-6 5zm5 2h6m-6 3h4" />
+      </If>
+      <If when={icon == "calendar"}>
+        <IconPath size={size} path="M4 7l2-2h12l2 2v13H4zm0 3h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2" />
+      </If>
+      <If when={icon == "clock"}>
+        <IconPath size={size} path="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-8-4v4l2.75 2.75" />
+      </If>
+      <If when={icon == "upload"}>
+        <IconPath size={size} path="M4 15v4l2 1h12l2-1v-4M12 16V4m-4 4 4-4 4 4" />
+      </If>
+      <If when={icon == "download"}>
+        <IconPath size={size} path="M4 15v4l2 1h12l2-1v-4M12 4v12m-4-4 4 4 4-4" />
+      </If>
+      <If when={icon == "folder"}>
+        <IconPath size={size} path="M4 7l2-2h5l2 2h5l2 2v10H4zm0 4h16" />
+      </If>
+      <If when={icon == "archive"}>
+        <IconPath size={size} path="M4 5h16l1 2v3H3V7zm1 5v9h14v-9m-9 4h4" />
+      </If>
+      <If when={icon == "bell"}>
+        <IconPath size={size} path="M4 17h16l-2-3V8l-3-3H9L6 8v6zm6 3h4m-2-16V3" />
+      </If>
+      <If when={icon == "history"}>
+        <IconPath size={size} path="M4 8a8 8 0 1 1 0 8M4 4v5h5m3-1v4l3 2" />
       </If>
     </>
   }
