@@ -374,6 +374,33 @@ mod tests {
     }
 
     #[test]
+    fn exposes_admin_icons_without_changing_editor_glyphs() {
+        let icons = asset("foundry/icons/AdminIcon.asx").expect("admin icons must be embedded");
+        assert!(icons.contents.contains("viewBox=\"0 0 24 24\""));
+        assert!(icons.contents.contains("stroke=\"currentColor\""));
+        assert!(icons.contents.contains("aria-hidden=\"true\""));
+        assert!(icons.contents.contains("focusable=\"false\""));
+        for name in [
+            "overview",
+            "posts",
+            "pages",
+            "categories",
+            "media",
+            "settings",
+            "appearance",
+            "navigation",
+            "language",
+            "site",
+            "users",
+            "profile",
+        ] {
+            assert!(icons.contents.contains(&format!("name == \"{name}\"")));
+        }
+        let css = asset("css/icons.css").expect("icon CSS must be embedded");
+        assert!(css.contents.contains(".ax-icon--admin"));
+    }
+
+    #[test]
     fn exposes_native_editor_icons() {
         for name in [
             "ParagraphIcon",

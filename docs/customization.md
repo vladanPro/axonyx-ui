@@ -190,3 +190,21 @@ selected surface and a thin accent left edge. Override
 `--ax-sidebar-nav-item-padding`, `--ax-sidebar-nav-item-radius` or
 `--ax-sidebar-nav-active-background` on the navigation region when needed.
 Group disclosure behavior and page/sidebar positioning remain compositional.
+
+## Admin navigation icons
+
+Import `AdminIcon` from `@axonyx/ui/foundry/icons/AdminIcon`. These decorative
+SVGs use lightly chamfered outlines on a 24-unit grid and inherit the text color
+of the link or button. Keep a visible label beside them.
+
+```asx
+<SidebarItem href="/admin/posts" active={section == "posts"}>
+  <AdminIcon name="posts" />
+  <span>Posts</span>
+</SidebarItem>
+```
+
+Names: `overview`, `posts`, `pages`, `categories`, `media`, `settings`,
+`appearance`, `navigation`, `language`, `site`, `users` and `profile`.
+Use the shared `size` values `sm`, `md` or `lg`. Editor icons keep their
+existing design and import paths.
