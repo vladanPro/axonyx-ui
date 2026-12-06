@@ -149,6 +149,11 @@
     border-color: var(--ax-danger);
 }
 :scope[data-foundry] .ax-switch:has(input:focus-visible) .ax-switch__track { border-color: var(--ax-primary); }
+:scope[data-foundry] .ax-input-group > :is(.ax-input,.ax-select) {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
 @media (prefers-reduced-motion: reduce) { :scope *, :scope *::before, :scope *::after { transition: none !important; animation: none !important; } }
 
 /* Classic: original tokens.css / themes.css and component base recipes. */

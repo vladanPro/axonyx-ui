@@ -23,7 +23,11 @@ const markup = size => `<form id="fixture" style="max-width:560px;margin:auto">
   <div class="ax-field"><label for="summary">Summary</label><textarea class="ax-textarea" id="summary" name="summary" data-size="${size}"></textarea></div>
 </form><label for="appearance">Appearance</label><select id="appearance" class="ax-select"><option>Light</option><option>Dark</option></select>
 <input id="standalone-input" class="ax-input" aria-label="Standalone input">
-<textarea id="standalone-textarea" class="ax-textarea" aria-label="Standalone textarea"></textarea>`;
+<textarea id="standalone-textarea" class="ax-textarea" aria-label="Standalone textarea"></textarea>
+<div id="input-group" class="ax-input-group">
+  <span class="ax-input-addon">https://</span>
+  <input id="grouped-input" class="ax-input" aria-label="Domain">
+</div>`;
 
 async function geometry(page) {
   return page.evaluate(() => Object.fromEntries(['name', 'status', 'summary'].map(id => {
@@ -105,6 +109,17 @@ try {
           for (const id of ['name', 'status', 'summary', 'standalone-input', 'standalone-textarea']) {
             await assertBorderOnly(id);
           }
+          const groupBefore = await focusStyle('input-group');
+          await page.locator('#grouped-input').focus();
+          await page.waitForFunction(before =>
+            getComputedStyle(document.getElementById('input-group')).borderColor !== before,
+          groupBefore.border, { timeout: 1000 });
+          const groupAfter = await focusStyle('input-group');
+          const groupedInput = await focusStyle('grouped-input');
+          assert.notEqual(groupAfter.border, groupBefore.border, 'InputGroup must focus its wrapper border');
+          assert.equal(groupAfter.shadow, groupBefore.shadow);
+          assert.equal(groupedInput.width, '0px', 'InputGroup must not show a second border on the inner input');
+          assert.equal(groupedInput.outline, 'none');
           for (const surface of ['', 'forged']) {
             await page.locator('#appearance').evaluate((node, surface) => { node.dataset.surface = surface; node.blur(); }, surface);
             const standalone = await assertBorderOnly('appearance');
