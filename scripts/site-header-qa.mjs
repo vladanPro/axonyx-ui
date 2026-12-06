@@ -35,7 +35,10 @@ try {
           assert.notEqual(shape.edge, 'rgba(0, 0, 0, 0)');
           assert.notEqual(shape.shadow, 'none');
           await page.keyboard.press('Tab');
-          assert.equal(await page.locator('.ax-site-header__brand').evaluate(node => getComputedStyle(node).outlineStyle), 'solid');
+          assert.deepEqual(await page.locator('.ax-site-header__brand').evaluate(node => {
+            const style = getComputedStyle(node);
+            return [document.activeElement === node, style.outlineStyle, style.textDecorationLine];
+          }), [true, 'none', 'underline']);
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
           console.log(`PASS header ${width}px ${palette}/${mode} no-JS`);
         } finally { await page.close(); }

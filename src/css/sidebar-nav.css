@@ -37,6 +37,5 @@
 }
 
 .ax-sidebar-nav a:focus-visible {
-    outline: 2px solid var(--ax-primary);
-    outline-offset: 2px;
+    text-decoration: underline;
 }
