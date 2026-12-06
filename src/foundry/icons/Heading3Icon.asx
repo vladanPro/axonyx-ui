@@ -6,12 +6,13 @@ component Heading3Icon(size = "") {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="1.8"
+      stroke-width="1.65"
       stroke-linecap="round"
       stroke-linejoin="round"
       aria-hidden="true"
+      focusable="false"
     >
-      <path d="M4 5v14M12 5v14M4 12h8M16 13h2a2 2 0 0 1 0 4h-1M18 17a2 2 0 0 1 0 4h-2" />
+      <path d="M4 5v14m8-14v14M4 12h8m4 1h4l1 1v1.5L19.5 17H18m1.5 0 1.5 1.5V20l-1 1h-4" />
     </svg>
   }
 }
