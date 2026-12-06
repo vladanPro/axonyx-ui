@@ -1,9 +1,18 @@
 component CodeIcon(size = "") {
   return ASX {
-    <svg class="ax-icon" data-size={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="m9 8-4 4 4 4" />
-      <path d="m15 8 4 4-4 4" />
-      <path d="m13 5-2 14" />
+    <svg
+      class="ax-icon"
+      data-size={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.65"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16" />
     </svg>
   }
 }

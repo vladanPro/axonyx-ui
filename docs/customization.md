@@ -31,6 +31,39 @@ attributes on independent previews. Mode belongs on the same element as
 `data-foundry`, not on an arbitrary ancestor. This does not yet add a persistent
 mode picker or OS preference detection to the Theme component.
 
+## ThemeScope
+
+`ThemeScope` sets the palette, finish and mode on one wrapper. Use it around
+an app layout or nest it around a preview. It does not read storage, ship a
+client script or alter the global theme. Each wrapper has its own defaults:
+Classic, Bronze and dark.
+
+```asx
+import { ThemeScope } from "@axonyx/ui/foundry/ThemeScope"
+
+<ThemeScope finish="legura" palette="bronze" mode="light" className="my-theme">
+  <Slot />
+</ThemeScope>
+```
+
+Load your CSS after the package. Target the wrapper with enough specificity
+to override a built-in style, mode and palette combination:
+
+```css
+.ax-theme-scope.my-theme[data-foundry][data-foundry-style][data-foundry-mode] {
+  --ax-primary: #245c48;
+  --ax-on-primary: #fff;
+}
+```
+
+`finish` is named separately from the ordinary `style` attribute. The React
+adapter uses the same attributes and CSS.
+
+A future typed `ThemeOptions` object can compile to this same boundary and CSS
+token contract. This wrapper does not add compiler support for `theme.ax`.
+Legura CMS themes are a separate contract: they may own public templates and
+layout as well as use Foundry tokens for appearance.
+
 The standalone `src/showroom/light-dashboard.html` previews a Legura workspace
 with ordinary cards, a table, fields and buttons. It is a visual pilot, not a
 live CMS or a completed all-component light-mode accessibility audit.
@@ -157,3 +190,36 @@ selected surface and a thin accent left edge. Override
 `--ax-sidebar-nav-item-padding`, `--ax-sidebar-nav-item-radius` or
 `--ax-sidebar-nav-active-background` on the navigation region when needed.
 Group disclosure behavior and page/sidebar positioning remain compositional.
+
+## Foundry icons
+
+Import `FoundryIcon` from `@axonyx/ui/foundry/FoundryIcon`. These decorative
+SVGs inherit their text color. Keep a visible label beside them or give the
+surrounding interactive control an accessible name.
+
+```asx
+import { FoundryIcon } from "@axonyx/ui/foundry/FoundryIcon"
+
+<SidebarItem href="/admin/posts" active={section == "posts"}>
+  <FoundryIcon icon="admin-posts" size="sm" />
+  <span>Posts</span>
+</SidebarItem>
+```
+
+Admin: `admin-home`, `admin-posts`, `admin-pages`, `admin-categories`,
+`admin-media`, `admin-settings`, `admin-appearance`, `admin-navigation`,
+`admin-language`, `admin-site`, `admin-users`, and `admin-profile`.
+
+Editor and utilities: `bold`, `italic`, `paragraph`, `heading-2`, `heading-3`,
+`list`, `ordered-list`, `link`, `unlink`, `code`, `undo`, `redo`, `grid`,
+`server`, and `github`.
+
+CMS actions and status: `marker`, `search`, `filter`, `edit`, `trash`, `copy`,
+`plus`, `close`, `check`, `warning`, `info`, `eye`, `eye-off`, `lock`,
+`comments`, `calendar`, `clock`, `upload`, `download`, `folder`, `archive`,
+`bell`, and `history`.
+
+Use the shared `size` values `sm`, `md`, or `lg`. An empty or unknown name
+renders no icon. Direct imports such as `@axonyx/ui/foundry/icons/CodeIcon` and
+`@axonyx/ui/foundry/icons/AdminIcon` remain available. The GitHub mark keeps
+its original silhouette and uses a solid theme color.

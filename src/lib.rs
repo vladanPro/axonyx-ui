@@ -139,6 +139,16 @@ mod tests {
     }
 
     #[test]
+    fn exposes_theme_scope_without_a_client_runtime() {
+        let scope = asset("foundry/ThemeScope.asx").expect("theme scope should be embedded");
+        assert!(scope.contents.contains("data-foundry={palette}"));
+        assert!(scope.contents.contains("data-foundry-style={finish}"));
+        assert!(scope.contents.contains("data-foundry-mode={mode}"));
+        assert!(scope.contents.contains("<Slot />"));
+        assert!(!scope.contents.contains("<Script"));
+    }
+
+    #[test]
     fn exposes_form_composition_assets() {
         let spinner = asset("foundry/Spinner.asx").expect("spinner should be embedded");
         let toggle = asset("foundry/Toggle.asx").expect("toggle should be embedded");
@@ -364,12 +374,65 @@ mod tests {
     }
 
     #[test]
-    fn exposes_native_editor_icons() {
+    fn exposes_foundry_icon_name_dispatcher() {
+        let icon = asset("foundry/FoundryIcon.asx").expect("FoundryIcon must be embedded");
+        assert!(icon.contents.contains("component FoundryIcon(icon = \"\""));
+        assert_eq!(icon.contents.matches("<If when={icon == ").count(), 50);
+        assert_eq!(icon.contents.matches("size={size}").count(), 50);
+        assert_eq!(icon.contents.matches("<IconPath").count(), 23);
+        assert!(icon.contents.contains("icon == \"admin-home\""));
+        assert!(icon.contents.contains("<AdminIcon name=\"overview\""));
+        assert!(icon.contents.contains("icon == \"bold\""));
+        assert!(icon.contents.contains("<BoldIcon size={size}"));
+        assert!(icon.contents.contains("icon == \"marker\""));
+        assert!(icon.contents.contains("icon == \"history\""));
+        assert!(!icon.contents.contains("<svg"));
+        let shape = asset("foundry/icons/IconPath.asx").expect("IconPath must be embedded");
+        assert!(shape.contents.contains("viewBox=\"0 0 24 24\""));
+        assert!(shape.contents.contains("stroke-width=\"1.65\""));
+        assert!(shape.contents.contains("aria-hidden=\"true\""));
+        assert!(shape.contents.contains("<path d={path}"));
+    }
+
+    #[test]
+    fn exposes_admin_navigation_glyphs() {
+        let icons = asset("foundry/icons/AdminIcon.asx").expect("admin icons must be embedded");
+        assert!(icons.contents.contains("viewBox=\"0 0 24 24\""));
+        assert!(icons.contents.contains("stroke=\"currentColor\""));
+        assert!(icons.contents.contains("stroke-width=\"1.65\""));
+        assert!(icons.contents.contains("aria-hidden=\"true\""));
+        assert!(icons.contents.contains("focusable=\"false\""));
+        for name in [
+            "overview",
+            "posts",
+            "pages",
+            "categories",
+            "media",
+            "settings",
+            "appearance",
+            "navigation",
+            "language",
+            "site",
+            "users",
+            "profile",
+        ] {
+            assert!(icons.contents.contains(&format!("name == \"{name}\"")));
+        }
+        let css = asset("css/icons.css").expect("icon CSS must be embedded");
+        assert!(css.contents.contains(".ax-icon--admin"));
+        assert!(css.contents.contains("stroke-width: 1.65;"));
+    }
+
+    #[test]
+    fn exposes_native_editor_and_utility_icons_on_the_same_grid() {
         for name in [
             "ParagraphIcon",
             "Heading2Icon",
             "Heading3Icon",
             "BoldIcon",
+            "CodeIcon",
+            "GitHubIcon",
+            "GridIcon",
             "ItalicIcon",
             "ListIcon",
             "OrderedListIcon",
@@ -377,13 +440,21 @@ mod tests {
             "UnlinkIcon",
             "UndoIcon",
             "RedoIcon",
+            "ServerIcon",
         ] {
             let path = format!("foundry/icons/{name}.asx");
             let icon = asset(&path).expect("editor icon must be embedded in the Cargo package");
             assert!(icon.contents.contains("viewBox=\"0 0 24 24\""));
             assert!(icon.contents.contains("stroke=\"currentColor\""));
+            assert!(icon.contents.contains("stroke-width=\"1.65\""));
             assert!(icon.contents.contains("fill=\"none\""));
             assert!(icon.contents.contains("aria-hidden=\"true\""));
+            assert!(icon.contents.contains("focusable=\"false\""));
+            assert!(icon.contents.contains("data-size={size}"));
+            if name == "GitHubIcon" {
+                assert!(icon.contents.contains("fill=\"currentColor\""));
+                assert!(icon.contents.contains("stroke=\"none\""));
+            }
         }
     }
 }
