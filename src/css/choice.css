@@ -55,6 +55,13 @@
 }
 
 .ax-switch input:focus-visible + .ax-switch__track {
-    outline: 2px solid var(--ax-cyan);
-    outline-offset: 2px;
+    border-color: var(--ax-primary);
+}
+
+.ax-checkbox:has(input:focus-visible) {
+    text-decoration: underline;
+}
+
+.ax-checkbox input:focus-visible {
+    outline: none;
 }

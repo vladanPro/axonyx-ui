@@ -84,7 +84,7 @@
     pointer-events: none;
 }
 
-.ax-site-header :is(a, button):focus-visible { outline: 2px solid var(--ax-primary); outline-offset: 3px; }
+.ax-site-header__links a:focus-visible { border-color: var(--ax-primary); text-decoration: underline; }
 .ax-site-header__toggle { display: none; }
 .ax-site-header__appearance { justify-self: end; }
 

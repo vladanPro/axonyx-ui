@@ -15,10 +15,12 @@
 }
 
 .ax-input-group:focus-within {
-    border-color: var(--ax-cyan);
-    box-shadow:
-        0 0 0 2px color-mix(in srgb, var(--ax-cyan) 42%, transparent),
-        inset 0 1px 7px rgba(0, 0, 0, 0.28);
+    border-color: var(--ax-primary);
+}
+
+.ax-field[data-state='error'] .ax-input-group:focus-within,
+.ax-input-group:has([aria-invalid='true']:focus) {
+    border-color: var(--ax-danger);
 }
 
 .ax-input-group[data-size='sm'] {

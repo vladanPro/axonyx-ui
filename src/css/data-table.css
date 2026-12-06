@@ -54,4 +54,4 @@
 .ax-data-table__sort::after { content: '\2195'; }
 .ax-data-table th[aria-sort='ascending'] .ax-data-table__sort::after { content: '\2191'; }
 .ax-data-table th[aria-sort='descending'] .ax-data-table__sort::after { content: '\2193'; }
-.ax-data-table__sort:focus-visible { outline: 2px solid var(--ax-primary); outline-offset: 4px; }
+.ax-data-table__sort:focus-visible { outline: none; color: var(--ax-primary); text-decoration: underline; }

@@ -129,21 +129,30 @@
 :scope .ax-button[data-size='lg'] { min-height: var(--ax-button-min-height, 46px); padding: var(--ax-button-padding, 12px 24px); font-size: var(--ax-button-font-size, 15px); }
 :scope .ax-button[data-variant='ghost'] { background: transparent; border-color: transparent; box-shadow: none; }
 :scope .ax-button[data-variant='danger'] { background: var(--ax-danger, #ff6b6b); color: #160606; border-color: transparent; }
+:scope[data-foundry] .ax-button:focus-visible { border-color: var(--ax-primary); }
+:scope[data-foundry] .ax-button:is([data-variant='primary'], [data-variant='danger']):focus-visible { border-color: currentColor; }
 :scope :is(.ax-input,.ax-select,.ax-textarea)[aria-invalid='true'] { border-color: var(--ax-danger, #ff6b6b); }
 :scope :is(button,input,select,textarea):disabled,
 :scope [data-disabled='true'] { opacity: .5; cursor: not-allowed; }
-:scope :is(button,a,input,select,textarea):focus-visible, :scope .ax-switch:has(input:focus-visible) { outline: 2px solid var(--ax-primary); outline-offset: 4px; }
-:scope select.ax-select:focus,
-:scope .ax-field :is(.ax-input,.ax-select,.ax-textarea):focus-visible {
+:scope :where(button:not(.ax-button),summary:not(.ax-button)):focus-visible {
     outline: none;
     border-color: var(--ax-primary);
-    box-shadow: inset 0 0 0 1px var(--ax-primary), var(--ax-input-shadow);
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
-:scope select.ax-select[aria-invalid='true']:focus,
-:scope .ax-field[data-state='error'] :is(.ax-input,.ax-select,.ax-textarea):focus-visible,
-:scope .ax-field :is(.ax-input,.ax-select,.ax-textarea)[aria-invalid='true']:focus-visible {
+:scope[data-foundry] :is(.ax-input,.ax-select,.ax-textarea):focus {
+    outline: none;
+    border-color: var(--ax-primary);
+}
+:scope[data-foundry] .ax-field[data-state='error'] :is(.ax-input,.ax-select,.ax-textarea):focus,
+:scope[data-foundry] :is(.ax-input,.ax-select,.ax-textarea)[aria-invalid='true']:focus {
     border-color: var(--ax-danger);
-    box-shadow: inset 0 0 0 1px var(--ax-danger), var(--ax-input-shadow);
+}
+:scope[data-foundry] .ax-switch:has(input:focus-visible) .ax-switch__track { border-color: var(--ax-primary); }
+:scope[data-foundry] .ax-input-group > :is(.ax-input,.ax-select) {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
 }
 @media (prefers-reduced-motion: reduce) { :scope *, :scope *::before, :scope *::after { transition: none !important; animation: none !important; } }
 

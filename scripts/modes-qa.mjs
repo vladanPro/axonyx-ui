@@ -99,6 +99,19 @@ try {
             assert.deepEqual(baseline.after, baseline.before);
             assert.deepEqual(baseline.omitted, baseline.before);
           }
+          for (const selector of ['#title', '#status', '#mode']) {
+            const field = page.locator(selector);
+            const readFocus = node => {
+              const css = getComputedStyle(node);
+              return [css.borderColor, css.borderWidth, css.boxShadow, css.outlineStyle];
+            };
+            await field.evaluate(node => node.blur());
+            const before = await field.evaluate(readFocus);
+            await field.focus();
+            const after = await field.evaluate(readFocus);
+            assert.notEqual(after[0], before[0], `${style}/${palette}/${mode} ${selector} focus border`);
+            assert.deepEqual(after.slice(1), [before[1], before[2], 'none']);
+          }
           await page.fill('#title', 'Editable content');
           await page.selectOption('#status', 'Published');
           assert.equal(await page.inputValue('#title'), 'Editable content');

@@ -38,8 +38,8 @@
 }
 
 .ax-scroll-area:focus-visible {
-    outline: 2px solid var(--ax-cyan);
-    outline-offset: 2px;
+    outline: none;
+    background-color: color-mix(in srgb, var(--ax-primary) 12%, var(--ax-surface));
 }
 
 .ax-scroll-area::-webkit-scrollbar {
