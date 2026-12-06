@@ -151,8 +151,12 @@
 }
 
 .ax-button:focus-visible {
-    outline: 2px solid var(--ax-cyan);
-    outline-offset: 2px;
+    outline: none;
+    border-color: var(--ax-primary);
+}
+
+.ax-button:is([data-variant='primary'], [data-variant='danger']):focus-visible {
+    border-color: currentColor;
 }
 
 .ax-button:disabled {

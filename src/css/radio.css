@@ -26,3 +26,11 @@
 .ax-radio span {
     color: var(--ax-text-soft);
 }
+
+.ax-radio input:focus-visible {
+    outline: none;
+}
+
+.ax-radio:has(input:focus-visible) {
+    text-decoration: underline;
+}

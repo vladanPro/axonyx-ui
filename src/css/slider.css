@@ -29,6 +29,18 @@
     margin-top: -0.42rem;
 }
 
+.ax-slider__input:focus-visible {
+    outline: none;
+}
+
+.ax-slider__input:focus-visible::-webkit-slider-runnable-track {
+    border-color: var(--ax-primary);
+}
+
+.ax-slider:has(.ax-slider__input:focus-visible) .ax-slider__meta {
+    text-decoration: underline;
+}
+
 .ax-slider[data-size='lg'] .ax-slider__input::-webkit-slider-runnable-track {
     height: 0.8rem;
 }

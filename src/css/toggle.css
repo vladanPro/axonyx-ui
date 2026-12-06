@@ -85,8 +85,7 @@
 }
 
 .ax-toggle__input:focus-visible + .ax-toggle__surface {
-    outline: 2px solid var(--ax-cyan);
-    outline-offset: 2px;
+    border-color: var(--ax-primary);
 }
 
 .ax-toggle[data-disabled='true'],

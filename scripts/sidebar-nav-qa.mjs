@@ -43,7 +43,10 @@ try {
             await page.locator('.ax-sidebar-nav').evaluate(node => node.style.setProperty('--ax-sidebar-nav-item-radius', '9px'));
             assert.equal(await page.locator('#page').evaluate(node => getComputedStyle(node).borderRadius), '9px');
             await page.keyboard.press('Tab');
-            assert.equal(await page.locator('#page').evaluate(node => getComputedStyle(node).outlineStyle), 'solid');
+            assert.deepEqual(await page.locator('#page').evaluate(node => {
+              const style = getComputedStyle(node);
+              return [document.activeElement === node, style.outlineStyle, style.textDecorationLine];
+            }), [true, 'none', 'underline']);
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             console.log(`PASS sidebar nav ${width}px ${palette}/${style}/${mode} no-JS`);
           }

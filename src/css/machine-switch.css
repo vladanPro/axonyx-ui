@@ -156,8 +156,8 @@
 }
 
 .ax-machine-switch:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--ax-primary) 74%, white);
-    outline-offset: 3px;
+    outline: none;
+    border-color: var(--ax-primary);
 }
 
 .ax-machine-switch__label {

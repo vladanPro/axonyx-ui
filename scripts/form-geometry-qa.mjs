@@ -21,7 +21,9 @@ const markup = size => `<form id="fixture" style="max-width:560px;margin:auto">
     <option value="draft">Draft</option><option value="published">Published</option><option value="locked" disabled>Locked</option>
   </select></div>
   <div class="ax-field"><label for="summary">Summary</label><textarea class="ax-textarea" id="summary" name="summary" data-size="${size}"></textarea></div>
-</form><label for="appearance">Appearance</label><select id="appearance" class="ax-select"><option>Light</option><option>Dark</option></select>`;
+</form><label for="appearance">Appearance</label><select id="appearance" class="ax-select"><option>Light</option><option>Dark</option></select>
+<input id="standalone-input" class="ax-input" aria-label="Standalone input">
+<textarea id="standalone-textarea" class="ax-textarea" aria-label="Standalone textarea"></textarea>`;
 
 async function geometry(page) {
   return page.evaluate(() => Object.fromEntries(['name', 'status', 'summary'].map(id => {
@@ -36,6 +38,7 @@ const browser = await chromium.launch();
 try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     for (const style of ['plain', 'classic', 'alloy', 'forge']) {
@@ -86,15 +89,26 @@ try {
           await page.locator('#name').fill('Foundry');
           const focusStyle = id => page.locator('#' + id).evaluate(node => {
             const css = getComputedStyle(node);
-            return { outline: css.outlineStyle, border: css.borderColor, shadow: css.boxShadow };
+            return { outline: css.outlineStyle, border: css.borderColor, width: css.borderWidth, shadow: css.boxShadow };
           });
+          const assertBorderOnly = async id => {
+            await page.locator('#' + id).evaluate(node => node.blur());
+            const before = await focusStyle(id);
+            await page.locator('#' + id).focus();
+            const after = await focusStyle(id);
+            assert.equal(after.outline, 'none', `${id} must not add an outer outline`);
+            assert.notEqual(after.border, before.border, `${id} must have a visible focus border`);
+            assert.equal(after.width, before.width, `${id} must keep its existing border width`);
+            assert.equal(after.shadow, before.shadow, `${id} must not add a focus shadow`);
+            return after;
+          };
+          for (const id of ['name', 'status', 'summary', 'standalone-input', 'standalone-textarea']) {
+            await assertBorderOnly(id);
+          }
           for (const surface of ['', 'forged']) {
             await page.locator('#appearance').evaluate((node, surface) => { node.dataset.surface = surface; node.blur(); }, surface);
-            await page.locator('#appearance').focus();
-            const standalone = await focusStyle('appearance');
-            assert.equal(standalone.outline, 'none', 'Standalone selects must not use an outer outline');
-            if (style === 'plain') assert.ok(!standalone.shadow.includes('0px 0px 0px 2px'), 'Standalone select must not add a focus halo');
-            else {
+            const standalone = await assertBorderOnly('appearance');
+            if (style !== 'plain') {
               await page.locator('#name').focus();
               assert.deepEqual(standalone, await focusStyle('name'), 'Standalone select must use the shared Foundry focus recipe');
             }
