@@ -206,5 +206,6 @@ of the link or button. Keep a visible label beside them.
 
 Names: `overview`, `posts`, `pages`, `categories`, `media`, `settings`,
 `appearance`, `navigation`, `language`, `site`, `users` and `profile`.
-Use the shared `size` values `sm`, `md` or `lg`. Editor icons keep their
-existing design and import paths.
+Use the shared `size` values `sm`, `md` or `lg`. The editor and utility
+icons use the same 1.65-unit stroke and grid without changing their import paths.
+The GitHub mark keeps its original silhouette and uses a solid theme color.

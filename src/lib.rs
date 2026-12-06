@@ -374,10 +374,11 @@ mod tests {
     }
 
     #[test]
-    fn exposes_admin_icons_without_changing_editor_glyphs() {
+    fn exposes_admin_navigation_glyphs() {
         let icons = asset("foundry/icons/AdminIcon.asx").expect("admin icons must be embedded");
         assert!(icons.contents.contains("viewBox=\"0 0 24 24\""));
         assert!(icons.contents.contains("stroke=\"currentColor\""));
+        assert!(icons.contents.contains("stroke-width=\"1.65\""));
         assert!(icons.contents.contains("aria-hidden=\"true\""));
         assert!(icons.contents.contains("focusable=\"false\""));
         for name in [
@@ -398,15 +399,19 @@ mod tests {
         }
         let css = asset("css/icons.css").expect("icon CSS must be embedded");
         assert!(css.contents.contains(".ax-icon--admin"));
+        assert!(css.contents.contains("stroke-width: 1.65;"));
     }
 
     #[test]
-    fn exposes_native_editor_icons() {
+    fn exposes_native_editor_and_utility_icons_on_the_same_grid() {
         for name in [
             "ParagraphIcon",
             "Heading2Icon",
             "Heading3Icon",
             "BoldIcon",
+            "CodeIcon",
+            "GitHubIcon",
+            "GridIcon",
             "ItalicIcon",
             "ListIcon",
             "OrderedListIcon",
@@ -414,13 +419,21 @@ mod tests {
             "UnlinkIcon",
             "UndoIcon",
             "RedoIcon",
+            "ServerIcon",
         ] {
             let path = format!("foundry/icons/{name}.asx");
             let icon = asset(&path).expect("editor icon must be embedded in the Cargo package");
             assert!(icon.contents.contains("viewBox=\"0 0 24 24\""));
             assert!(icon.contents.contains("stroke=\"currentColor\""));
+            assert!(icon.contents.contains("stroke-width=\"1.65\""));
             assert!(icon.contents.contains("fill=\"none\""));
             assert!(icon.contents.contains("aria-hidden=\"true\""));
+            assert!(icon.contents.contains("focusable=\"false\""));
+            assert!(icon.contents.contains("data-size={size}"));
+            if name == "GitHubIcon" {
+                assert!(icon.contents.contains("fill=\"currentColor\""));
+                assert!(icon.contents.contains("stroke=\"none\""));
+            }
         }
     }
 }

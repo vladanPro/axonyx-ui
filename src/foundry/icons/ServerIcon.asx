@@ -1,12 +1,18 @@
 component ServerIcon(size = "") {
   return ASX {
-    <svg class="ax-icon" data-size={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="4" y="4" width="16" height="6" rx="1.5" />
-      <rect x="4" y="14" width="16" height="6" rx="1.5" />
-      <circle cx="7" cy="7" r=".8" fill="currentColor" stroke="none" />
-      <circle cx="7" cy="17" r=".8" fill="currentColor" stroke="none" />
-      <path d="M10 7h6" />
-      <path d="M10 17h6" />
+    <svg
+      class="ax-icon"
+      data-size={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.65"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M4 6l2-2h14v6H4zm0 9 2-2h14v7H4zm3-8h1m-1 9.5h1M12 7h5m-5 9.5h5" />
     </svg>
   }
 }
